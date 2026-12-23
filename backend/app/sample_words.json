@@ -1,0 +1,16 @@
+[
+  {
+    "text": "apple",
+    "transcription": "[ˈæpl]",
+    "translation": "яблоко",
+    "example": "She ate an apple for breakfast.",
+    "is_learned": false
+  },
+  {
+    "text": "book",
+    "transcription": "[bʊk]",
+    "translation": "книга",
+    "example": "He is reading a good book.",
+    "is_learned": false
+  }
+]

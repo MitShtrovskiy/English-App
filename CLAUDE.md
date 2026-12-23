@@ -7,6 +7,10 @@
 Живой адрес: https://mitshtrovskiy.github.io/English-App/ (GitHub Pages из ветки `main`, корень репозитория).
 Подробная спецификация: [docs/spec.md](docs/spec.md).
 
+## Старый прототип в этом же репозитории — НЕ ТРОГАТЬ
+
+`backend/` (FastAPI, деплой на Render по `render.yaml`, `autoDeploy: true`, `rootDir: backend`), `frontend/` (React + Vite, деплой на Vercel), `render.yaml`, `.vercel.json` — прежний прототип пользователя, **он развёрнут и работает**. Эти файлы не удалять, не переименовывать и не менять без явной просьбы: любой пуш в `main` запускает его автодеплой. Однажды их уже по ошибке удалили и пришлось восстанавливать.
+
 ## Устройство
 
 - Без сборки и без npm-зависимостей в рантайме: ES-модули в `js/`, стили в `css/app.css`, точка входа `index.html` → `js/app.js`.

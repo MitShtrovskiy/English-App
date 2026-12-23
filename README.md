@@ -30,6 +30,10 @@
 | Словарь | dictionaryapi.dev | не нужна |
 | Озвучка | голоса iOS | улучшенные голоса скачиваются в настройках iOS |
 
+## Старый прототип
+
+В папках `backend/` (FastAPI, Render) и `frontend/` (React + Vite, Vercel) лежит прежний прототип приложения для слов — он развёрнут отдельно и с новым приложением не связан. Файлы `render.yaml` и `.vercel.json` относятся к нему.
+
 ## Устройство
 
 Без сборки и зависимостей: обычные ES-модули в `js/`, стили в `css/app.css`, сервис-воркер `sw.js` для работы без интернета. Сторонние библиотеки лежат в `vendor/`: [ts-fsrs](https://github.com/open-spaced-repetition/ts-fsrs) (MIT) и [JSZip](https://stuk.github.io/jszip/) (MIT).

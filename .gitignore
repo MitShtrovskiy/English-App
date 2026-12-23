@@ -4,3 +4,14 @@ node_modules/
 __pycache__/
 tests/shots/
 tests/fixtures/
+
+# старый прототип (frontend/ и backend/)
+dist
+*.pyc
+*.pyo
+*.pyd
+env/
+venv/
+*.sqlite3
+*.db
+.env
