@@ -1,12 +1,9 @@
-.DS_Store
-node_modules/
-*.log
-__pycache__/
-tests/shots/
-tests/fixtures/
-
-# старый прототип (frontend/ и backend/)
+# Node
+node_modules
 dist
+
+# Python
+__pycache__/
 *.pyc
 *.pyo
 *.pyd
@@ -14,4 +11,10 @@ env/
 venv/
 *.sqlite3
 *.db
+
+# OS
+.DS_Store
+
+# Vite
+*.log
 .env
