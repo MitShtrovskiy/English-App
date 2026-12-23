@@ -1,0 +1,17 @@
+{
+  "name": "Anime English",
+  "short_name": "Anime EN",
+  "description": "Личное приложение для изучения английского по аниме и книгам",
+  "lang": "ru",
+  "start_url": "./#anime",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#17141c",
+  "theme_color": "#17141c",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

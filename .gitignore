@@ -1,20 +1,3 @@
-# Node
-node_modules
-dist
-
-# Python
-__pycache__/
-*.pyc
-*.pyo
-*.pyd
-env/
-venv/
-*.sqlite3
-*.db
-
-# OS
 .DS_Store
-
-# Vite
+node_modules/
 *.log
-.env

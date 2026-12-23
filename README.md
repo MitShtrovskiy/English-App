@@ -1,33 +1,36 @@
-# English-App
+# Anime English
 
-Полноценное мобильное веб-приложение для изучения английских слов.
+Личное веб-приложение (PWA) для изучения английского по аниме и книгам. Сделано под iPhone, работает бесплатно, все данные хранятся только на телефоне.
 
-## 📦 Стек
+**Адрес:** https://mitshtrovskiy.github.io/English-App/
 
-### Frontend
-- React + TypeScript
-- Vite
-- Tailwind CSS (тёмная тема)
-- React Router v6
-- lucide-react
+## Что умеет (версия 1)
 
-### Backend
-- FastAPI
-- SQLite + SQLAlchemy
-- Pydantic
+- **Аниме.** Свои серии: видео MP4 и субтитры SRT, VTT или ASS. Интерактивные субтитры под видео, пауза после каждой реплики, повтор фразы, замедление до 0,5×, режим «на слух». Имена и японские слова можно скрыть для всего сериала.
+- **Книги.** Каталог Project Gutenberg прямо в приложении (через прокси), свои EPUB и TXT, озвучка с подсветкой текущего предложения, прогресс чтения.
+- **Слова.** Тап по слову: перевод, транскрипция, произношение, объяснение от ИИ (Gemini) в контексте. Слово сохраняется вместе с предложением и подсвечивается во всех формах.
+- **Практика.** Интервальные повторения (FSRS) и пять видов упражнений: карточки, выбор перевода, пропуск в предложении, «услышь и напиши», «собери фразу». Цель на день, серия дней подряд, статистика.
+- **Резервная копия** всего прогресса в один файл.
 
-## 🚀 Запуск
+## Как подготовить серию на Mac
 
-### Backend
-```bash
-cd backend
-pip install -r requirements.txt
-uvicorn app.main:app --reload
-```
+1. MKV → MP4 без потери качества: `ffmpeg -i serija.mkv -c copy serija.mp4` (ffmpeg: `brew install ffmpeg`).
+2. Субтитры из звука: открыть MP4 в MacWhisper → английский → экспорт SRT.
+3. Отправить MP4 и SRT на iPhone (AirDrop или iCloud Drive) и добавить в сериал.
 
-### Frontend
-```bash
-cd frontend
-npm install
-npm run dev
-```
+## Сервисы
+
+| Что | Чем | Настройка |
+| --- | --- | --- |
+| Хостинг | GitHub Pages | Settings → Pages → Deploy from branch → `main` / root |
+| Каталог книг | Cloudflare Worker из `worker/proxy.js` | вставить код в новый Worker, адрес — в настройки приложения |
+| Объяснения | Gemini API | бесплатный ключ на aistudio.google.com/apikey |
+| Перевод | MyMemory | не нужна |
+| Словарь | dictionaryapi.dev | не нужна |
+| Озвучка | голоса iOS | улучшенные голоса скачиваются в настройках iOS |
+
+## Устройство
+
+Без сборки и зависимостей: обычные ES-модули в `js/`, стили в `css/app.css`, сервис-воркер `sw.js` для работы без интернета. Сторонние библиотеки лежат в `vendor/`: [ts-fsrs](https://github.com/open-spaced-repetition/ts-fsrs) (MIT) и [JSZip](https://stuk.github.io/jszip/) (MIT).
+
+Локальный запуск: `python3 -m http.server` в папке проекта и открыть http://localhost:8000.
