@@ -38,15 +38,15 @@ export async function settingsView(root) {
     </section>`}
 
     <section class="card stack">
-      <h3>${icon.spark} Объяснения от ИИ</h3>
-      <p class="small muted">Нужен бесплатный ключ Gemini. Открой <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">aistudio.google.com/apikey</a>, войди через Google, нажми «Create API key» и вставь ключ сюда. Ключ хранится только на этом телефоне.</p>
+      <h3>${icon.spark} ИИ: объяснения и субтитры</h3>
+      <p class="small muted">Объяснения слов и субтитры для видео, у которых их нет. Нужен бесплатный ключ Gemini. Открой <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">aistudio.google.com/apikey</a>, войди через Google, нажми «Create API key» и вставь ключ сюда. Ключ хранится только на этом телефоне.</p>
       <input class="input" id="s-key" type="password" placeholder="AIza…" value="${esc(s.geminiKey)}" autocomplete="off">
       <div class="row gap"><button class="btn primary" data-a="key">Сохранить и проверить</button><span class="muted small" id="s-model">${s.geminiModel ? 'модель: ' + esc(s.geminiModel) : ''}</span></div>
     </section>
 
     <section class="card stack">
-      <h3>${icon.book} Прокси для каталога книг</h3>
-      <p class="small muted">Каталог Project Gutenberg (а позже субтитры YouTube) открывается через твою бесплатную функцию на Cloudflare Workers. Один раз:</p>
+      <h3>${icon.anime} Прокси для YouTube и книг</h3>
+      <p class="small muted">Через твою бесплатную функцию на Cloudflare Workers приложение получает субтитры YouTube и каталог книг Project Gutenberg. Настраивается один раз:</p>
       <ol class="small">
         <li>Зарегистрируйся на <a href="https://dash.cloudflare.com/sign-up" target="_blank" rel="noopener">dash.cloudflare.com</a>.</li>
         <li>Открой «Workers & Pages» → «Create» → создай Worker (шаблон Hello World) → «Deploy».</li>

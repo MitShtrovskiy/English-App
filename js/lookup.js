@@ -94,28 +94,60 @@ export async function pickGeminiModel(key) {
   throw new Error('Не нашёл подходящую модель Gemini для этого ключа');
 }
 
-export async function gemini(prompt) {
+async function geminiModelAndKey() {
   const key = await getSetting('geminiKey', '');
   if (!key) throw new Error('NO_KEY');
   let model = await getSetting('geminiModel', '');
   if (!model) { model = await pickGeminiModel(key); await setSetting('geminiModel', model); }
-  const r = await fetch(`${API}/models/${model}:generateContent?key=${encodeURIComponent(key)}`, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ contents: [{ role: 'user', parts: [{ text: prompt }] }], generationConfig: { temperature: 0.3 } }),
-  });
-  if (r.status === 429) throw new Error('Лимит бесплатных запросов Gemini на сейчас исчерпан, попробуй позже');
-  if (r.status === 404) { await setSetting('geminiModel', ''); throw new Error('Модель Gemini сменилась, попробуй ещё раз'); }
-  if (!r.ok) {
-    let msg = 'Gemini не ответил';
-    try { const e = await r.json(); if (e.error && e.error.message) msg += ': ' + e.error.message; } catch (e) { /* */ }
-    throw new Error(msg);
+  return { key, model };
+}
+
+async function geminiError(r) {
+  if (r.status === 429) return new Error('Лимит бесплатных запросов Gemini на сейчас исчерпан, попробуй позже');
+  if (r.status === 404) { await setSetting('geminiModel', ''); return new Error('Модель Gemini сменилась, попробуй ещё раз'); }
+  let msg = 'Gemini не ответил';
+  try { const e = await r.json(); if (e.error && e.error.message) msg += ': ' + e.error.message; } catch (e) { /* */ }
+  return new Error(msg);
+}
+
+// Запрос к Gemini с потоковым ответом: соединение не простаивает, даже если модель думает минуты
+export async function geminiRaw(body) {
+  const { key, model } = await geminiModelAndKey();
+  let r;
+  try {
+    r = await fetch(`${API}/models/${model}:streamGenerateContent?alt=sse&key=${encodeURIComponent(key)}`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(body),
+    });
+  } catch (e) { throw new Error('Нет связи с Gemini'); }
+  if (!r.ok) throw await geminiError(r);
+  const reader = r.body.getReader();
+  const dec = new TextDecoder();
+  let buf = '', text = '', finish = '';
+  for (;;) {
+    const { value, done } = await reader.read();
+    if (done) break;
+    buf += dec.decode(value, { stream: true });
+    let i;
+    while ((i = buf.indexOf('\n')) >= 0) {
+      const line = buf.slice(0, i).trim();
+      buf = buf.slice(i + 1);
+      if (!line.startsWith('data:')) continue;
+      let d;
+      try { d = JSON.parse(line.slice(5)); } catch (e) { continue; }
+      if (d.error) throw new Error(d.error.message || 'Ошибка Gemini');
+      const c = d.candidates && d.candidates[0];
+      if (c && c.content && c.content.parts) text += c.content.parts.filter(p => !p.thought).map(p => p.text || '').join('');
+      if (c && c.finishReason) finish = c.finishReason;
+    }
   }
-  const data = await r.json();
-  const parts = (data.candidates && data.candidates[0] && data.candidates[0].content && data.candidates[0].content.parts) || [];
-  const text = parts.filter(p => !p.thought).map(p => p.text || '').join('').trim();
-  if (!text) throw new Error('Gemini вернул пустой ответ');
-  return text;
+  if (!text.trim()) throw new Error(finish === 'SAFETY' ? 'Gemini отказался обрабатывать это видео' : 'Gemini вернул пустой ответ');
+  return text.trim();
+}
+
+export async function gemini(prompt) {
+  return geminiRaw({ contents: [{ role: 'user', parts: [{ text: prompt }] }], generationConfig: { temperature: 0.3 } });
 }
 
 export async function explain(word, sentence) {

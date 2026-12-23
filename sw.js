@@ -1,10 +1,10 @@
 // Сервис-воркер: приложение открывается и без интернета.
 // Свои файлы — «сначала сеть, потом кэш», чтобы обновления приходили сразу.
-const CACHE = 'anime-english-v1';
+const CACHE = 'anime-english-v2';
 const SHELL = [
   './', 'index.html', 'manifest.webmanifest', 'css/app.css',
   'js/app.js', 'js/db.js', 'js/text.js', 'js/srs.js', 'js/lookup.js', 'js/tts.js', 'js/store.js', 'js/ui.js',
-  'js/wordsheet.js', 'js/interactive.js', 'js/subs.js', 'js/anime.js', 'js/bookparse.js', 'js/books.js',
+  'js/wordsheet.js', 'js/interactive.js', 'js/subs.js', 'js/anime.js', 'js/youtube.js', 'js/bookparse.js', 'js/books.js',
   'js/stats.js', 'js/practice.js', 'js/wordsview.js', 'js/backup.js', 'js/settings.js',
   'vendor/ts-fsrs.mjs', 'vendor/jszip.min.js', 'worker/proxy.js',
   'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png',
